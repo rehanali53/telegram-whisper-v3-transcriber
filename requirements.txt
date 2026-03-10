@@ -1,0 +1,42 @@
+# ============================================================
+#  requirements.txt  (phase 1 – transcript only)
+#  Python 3.11+  |  GPU: CUDA 12.4  (driver >= 525)
+# ============================================================
+
+# ----------------------------------------------------------
+# Telegram bot framework
+# ----------------------------------------------------------
+python-telegram-bot[job-queue]==21.*
+
+# ----------------------------------------------------------
+# Environment variables
+# ----------------------------------------------------------
+python-dotenv>=1.0.0
+
+# ----------------------------------------------------------
+# ASR – local Whisper (GPU via CTranslate2 / faster-whisper)
+# ----------------------------------------------------------
+faster-whisper>=1.0.0
+
+# ----------------------------------------------------------
+# PyTorch with CUDA 12.4
+#
+# INSTALL SEPARATELY with this exact command so pip cannot
+# accidentally choose the CPU build from PyPI:
+#
+#   pip install torch --index-url https://download.pytorch.org/whl/cu124
+#
+# If you have an older GPU / driver, change cu124:
+#   CUDA 11.8 → cu118
+#   CUDA 12.1 → cu121
+#
+# DO NOT run  pip install -r requirements.txt  for torch –
+# use the command above instead.
+# ----------------------------------------------------------
+# torch line intentionally omitted from this file.
+
+# ----------------------------------------------------------
+# NOTE: ffmpeg must be installed as a system binary.
+#   Windows : winget install ffmpeg   OR   choco install ffmpeg
+#   Linux   : sudo apt install ffmpeg
+# ----------------------------------------------------------
